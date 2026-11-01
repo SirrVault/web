@@ -22,6 +22,10 @@ export async function generateStaticParams() {
   return locales.map((locale) => ({ locale }))
 }
 
+// Only the prebuilt locales exist; anything else (e.g. scanner probes like
+// /.aws/credentials) 404s instead of being rendered and cached to disk.
+export const dynamicParams = false
+
 export async function generateMetadata({
   params,
 }: {
